@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PulcerasImport | Inicio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-fondo: #f4f4f4;
+      --color-texto: #1a1a1a;
+      --color-acento: #b0b0b0;
+      --color-header: #ffffff;
+      --color-footer: #1a1a1a;
+      --fuente: 'Inter', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  padding: 40px 20px;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+}
+
+.tarjeta img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.tarjeta h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.tarjeta p {
+  font-size: 14px;
+  color: #555;
+}
+
+
+    body {
+      font-family: var(--fuente);
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(to right, #dcdcdc, #f2f2f2);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000; 
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      background: none;
+      border: none;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #999;
+      transition: width 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: var(--color-acento);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('Microsoft Copilot_ tu complemento de IA - Google Chrome 5_10_2025 22_49_38.png') center/cover no-repeat;
+      padding: 120px 20px;
+      text-align: center;
+      color: white;
+      background-blend-mode: multiply;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin: auto;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #ddd;
+      margin-bottom: 30px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+
+
+    /* Galería */
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+
+    .pulsera {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 260px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .pulsera:hover {
+      transform: translateY(-5px);
+    }
+
+    .pulsera img {
+      width: 100%;
+      height: auto;
+    }
+
+    .pulsera h3 {
+      padding: 15px;
+      font-size: 18px;
+      color: var(--color-texto);
+    }
+
+    .pulsera p {
+      padding: 0 15px 15px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--color-footer);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    /* Animación */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #f2f2f2;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        width: 100%;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav.show {
+        display: flex;
+      }
+
+      .nav a {
+        margin-bottom: 15px;
+      }
+    }
+    .btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(to right, #b0b0b0, #d0d0d0); /* efecto plateado */
+  color: #1a1a1a;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+.whatsapp-float img {
+  width: 28px;
+  height: 28px;
+}
+
+
+.btn:hover {
+  background: linear-gradient(to right, #999, #b0b0b0);
+  color: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.precio {
+  margin: 10px 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.precio .antes {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 15px;
+}
+
+.precio .ahora {
+  color: #c6a972; /* dorado suave */
+  font-size: 18px;
+}
+
+  </style>
+</head>
+<a href="https://wa.me/5491151171205?text=Hola%20PulcerasImport%2C%20quiero%20hacer%20una%20consulta." 
+   target="_blank" 
+   class="whatsapp-float" 
+   aria-label="Contactar por WhatsApp">
+  <img src="img/whatsapp-icon.png" alt="WhatsApp" />
+</a>
+
+
+<body>
+
+  <header class="header">
+    <div class="logo">PulcerasImport</div>
+    <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="preguntas.html">Preguntas frecuentes</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Pulceras Importadas</h1>
+      <p>Explorá nuestras pulseras con acabados plateados, combinaciones modernas y estilo que se nota.</p>
+    
+    </div>
+  </section>
+
+  <section class="galeria">
+    <div class="pulsera">
+      <img src="d:\Users\Admin\Downloads\ChatGPT Image 4 oct 2025, 13_03_26.png" alt="Pulsera azul">
+      <h3>Azul Marino</h3>
+      <p>Elegancia profunda con un toque moderno.</p>
+        <div class="precio">
+    <span class="antes">$30.000</span>
+    <span class="ahora">$25.000</span>
+  </div>
+      <a href="encargar.html?producto=Pulsera Azul" class="btn">Empezar la compra</a>
+    </div>
+    <div class="pulsera">
+      <img src="d:\Users\Admin\Downloads\ChatGPT Image 4 oct 2025, 13_03_26.png" alt="Pulsera negra y dorada">
+      <h3>Dorada</h3>
+      <p>Lujo sutil con destellos de distinción.</p>
+        <div class="precio">
+    <span class="antes">$30.000</span>
+    <span class="ahora">$25.000</span>
+  </div>
+      <a href="encargar.html?producto=Pulsera Dorada" class="btn">Empezar la compra</a>
+    </div>
+    <div class="pulsera">
+      <img src="d:\Users\Admin\Downloads\ChatGPT Image 4 oct 2025, 13_03_26.png" alt="Pulsera plateada">
+      <h3>Plata</h3>
+      <p>Minimalismo puro con acabado espejo.</p>
+        <div class="precio">
+    <span class="antes">$30.000</span>
+    <span class="ahora">$25.000</span>
+  </div>
+      <a href="encargar.html?producto=Pulsera Plata" class="btn">Empezar la compra</a>
+    </div> 
+  <div class="pulsera">
+  <img src="d:\Users\Admin\Downloads\ChatGPT Image 4 oct 2025, 13_03_26.png" alt="Pulsera negra">
+  <h3>Negra</h3>
+  <p>Sofisticación total en su forma más versátil.</p>
+    <div class="precio">
+    <span class="antes">$30.000</span>
+    <span class="ahora">$25.000</span>
+  </div>
+  <a href="encargar.html?producto=Pulsera Negra" class="btn">Empezar la compra</a>
+</div>
+</section> <!-- cierre correcto de galeria -->
+
+<section class="galeria"></section>
+</section>
+  <footer>
+    <p>© 2025 PulcerasImport · Hecho con acero Inoxidable</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+  </script>
+
+</body>
+</html>

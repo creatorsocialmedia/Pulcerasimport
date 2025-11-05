@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Preguntas frecuentes | PulcerasImport</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-fondo: #f4f4f4;
+      --color-texto: #1a1a1a;
+      --color-acento: #b0b0b0;
+      --fuente: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--fuente);
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: linear-gradient(to right, #dcdcdc, #f2f2f2);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      background: none;
+      border: none;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #999;
+      transition: width 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: var(--color-acento);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #f2f2f2;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        width: 100%;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav.show {
+        display: flex;
+      }
+
+      .nav a {
+        margin-bottom: 15px;
+      }
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .faq {
+      margin-bottom: 25px;
+    }
+
+    .faq h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .faq p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    footer {
+      background-color: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">PulcerasImport</div>
+    <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="preguntas.html">Preguntas frecuentes</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Preguntas frecuentes</h1>
+
+    <div class="faq">
+      <h3>¿Cuánto tarda el envío?</h3>
+      <p>Normalmente, los envíos llegan entre 2 y 5 días hábiles. Sin embargo, si no tenemos stock en el momento del pedido, el plazo puede extenderse hasta 45 días. En esos casos, te avisamos apenas confirmás la compra para que sepas cuándo estará lista tu pulsera.</p>
+    </div>
+
+    <div class="faq">
+      <h3>¿El envío corre por cuenta del comprador?</h3>
+      <p>Sí, el costo de envío se calcula según tu dirección y se abona junto con el pedido. Podés consultarlo antes de confirmar.</p>
+    </div>
+
+    <div class="faq">
+      <h3>¿Qué formas de pago aceptan?</h3>
+      <p>Por el momento solo aceptamos transferencias por mercado pago o en alguna excepciones transferencia bancaria.</p>
+    </div>
+
+    <div class="faq">
+      <h3>¿Puedo devolver una pulsera si no me gusta?</h3>
+      <p>Solo aceptamos devoluciones por fallas de fabricación. Cada pieza se revisa antes de enviarse, pero si hay algún problema, lo resolvemos.</p>
+    </div>
+
+    <div class="faq">
+      <h3>¿Hacen envíos internacionales?</h3>
+      <p>Por el momento solo realizamos envíos dentro de Argentina. Estamos trabajando para expandirnos pronto.</p>
+    </div>
+  </main>
+
+<div style="text-align: center; margin-top: 0px; margin-bottom: 70px;">
+  <p style="margin-bottom: 12px; font-size: 16px;">¿Todavía tenés dudas? Escribinos directamente:</p>
+  <a href="https://wa.me/5491151171205?text=Hola%2C%20tengo%20algunas%20dudas%20sobre%20las%20pulseras." 
+     target="_blank" 
+     style="display: inline-block; background-color: #25D366; color: white; padding: 14px 28px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 16px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); transition: background 0.3s ease;">
+    💬 Consultar por WhatsApp
+  </a>
+</div>
+
+</div>
+
+  <footer>
+    <p>© 2025 PulcerasImport · Hecho con acero Inoxidable.</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+  </script>
+
+</body>
+</html>

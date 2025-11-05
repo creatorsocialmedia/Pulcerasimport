@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Encargar | PulcerasImport</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-fondo: #f4f4f4;
+      --color-texto: #1a1a1a;
+      --color-acento: #b0b0b0;
+      --color-dorado: #c6a972;
+      --fuente: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--fuente);
+      background-color: var(--color-fondo);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header igual al index */
+    .header {
+      background: linear-gradient(to right, #dcdcdc, #f2f2f2);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      background: none;
+      border: none;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #999;
+      transition: width 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: var(--color-acento);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Responsive menú */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #f2f2f2;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        width: 100%;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav.show {
+        display: flex;
+      }
+
+      .nav a {
+        margin-bottom: 15px;
+      }
+    }
+
+ main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: background-image 0.5s ease;
+}
+
+
+    .formulario {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--color-texto);
+      font-size: 24px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(to right, #b0b0b0, #d0d0d0);
+      color: #1a1a1a;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 16px;
+      text-align: center;
+      text-decoration: none;
+      cursor: not-allowed;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn.activo {
+      background: linear-gradient(to right, var(--color-dorado), #e6cfa3);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background-color: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">PulcerasImport</div>
+    <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="preguntas.html">Preguntas frecuentes</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="formulario">
+      <h1>Encargar tu pulsera</h1>
+      <form id="formulario">
+        <label for="direccion">Dirección de entrega</label>
+        <input type="text" id="direccion" placeholder="Ej: Av. Libertador 1234" required>
+
+        <label for="color">Color deseado</label>
+        <select id="color" required>
+          <option value="">Seleccionar</option>
+          <option value="Plata">Plata</option>
+          <option value="Negro">Negro</option>
+          <option value="Dorado">Dorado</option>
+          <option value="Azul">Azul</option>
+        </select>
+
+        <a href="#" id="btnEncargar" class="btn">Encargar</a>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 PulcerasImport · Pedido directo por WhatsApp</p>
+  </footer>
+
+<script>
+  // Menú hamburguesa
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('show');
+  });
+
+  // Elementos del formulario
+  const direccion = document.getElementById('direccion');
+  const color = document.getElementById('color');
+  const btn = document.getElementById('btnEncargar');
+  const main = document.querySelector('main');
+
+  // Activar botón si hay datos
+  function actualizarBoton() {
+    if (direccion.value.trim() !== '' && color.value !== '') {
+      btn.classList.add('activo');
+      btn.onclick = enviarWhatsApp;
+    } else {
+      btn.classList.remove('activo');
+      btn.onclick = null;
+    }
+  }
+
+  // Cambiar fondo según color
+  function actualizarFondo() {
+    const fondos = {
+      "Plata": "Plateada.png",
+      "Dorado": "Dorado.png",
+      "Negro": "Negro.png",
+      "Azul": "Azul.png"
+    };
+
+    const seleccion = color.value;
+    if (fondos[seleccion]) {
+      main.style.backgroundImage = `url('img/${fondos[seleccion]}')`;
+    } else {
+      main.style.backgroundImage = "none";
+    }
+  }
+
+  // Eventos
+  direccion.addEventListener('input', actualizarBoton);
+  color.addEventListener('change', () => {
+    actualizarBoton();
+    actualizarFondo();
+  });
+
+  // Enviar a WhatsApp
+  function enviarWhatsApp() {
+    const producto = new URLSearchParams(window.location.search).get('producto') || 'Pulsera';
+    const mensaje = `Hola! Quiero encargar una pulcera, Mi dirección es: ${direccion.value}. El color que quiero es: ${color.value}.`;
+    const whatsappURL = `https://wa.me/5491151171205?text=${encodeURIComponent(mensaje)}`;
+    window.open(whatsappURL, '_blank');
+  }
+</script>
+
+
+
+</body>
+</html>

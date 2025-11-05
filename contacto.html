@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacto | PulcerasImport</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-fondo: #f4f4f4;
+      --color-texto: #1a1a1a;
+      --color-acento: #b0b0b0;
+      --color-header: #ffffff;
+      --color-footer: #1a1a1a;
+      --fuente: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--fuente);
+      background-color: var(--color-fondo);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: linear-gradient(to right, #dcdcdc, #f2f2f2);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      background: none;
+      border: none;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #999;
+      transition: width 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: var(--color-acento);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #f2f2f2;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        width: 100%;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav.show {
+        display: flex;
+      }
+
+      .nav a {
+        margin-bottom: 15px;
+      }
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(to right, #b0b0b0, #d0d0d0);
+      color: #1a1a1a;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 16px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #999, #b0b0b0);
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background-color: var(--color-footer);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }.btn {
+  background: linear-gradient(to right, #b0b0b0, #d0d0d0);
+  color: #1a1a1a;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn.activo {
+  background: linear-gradient(to right, #c6a972, #e6cfa3); /* dorado */
+  color: white;
+  cursor: pointer;
+  opacity: 1;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">PulcerasImport</div>
+    <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="preguntas.html">Preguntas frecuentes</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Contacto directo</h1>
+    <form id="formContacto">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="tu@email.com" required>
+
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" placeholder="Escribí tu consulta o comentario..." required></textarea>
+
+     <button type="submit" class="btn" id="btnEnviar">Enviar mensaje</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 PulcerasImport · Estamos para ayudarte</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+
+    document.getElementById('formContacto').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      const email = document.getElementById('email').value;
+      const mensaje = document.getElementById('mensaje').value;
+
+      const texto = `Hola! Soy ${nombre} (${email}). Quería consultar: ${mensaje}`;
+      const url = `https://wa.me/5491151171205?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    });
+    const nombre = document.getElementById('nombre');
+const email = document.getElementById('email');
+const mensaje = document.getElementById('mensaje');
+const btnEnviar = document.getElementById('btnEnviar');
+
+function validarFormulario() {
+  const completo =
+    nombre.value.trim() !== '' &&
+    email.value.trim() !== '' &&
+    mensaje.value.trim() !== '';
+
+  if (completo) {
+    btnEnviar.classList.add('activo');
+  } else {
+    btnEnviar.classList.remove('activo');
+  }
+}
+
+nombre.addEventListener('input', validarFormulario);
+email.addEventListener('input', validarFormulario);
+mensaje.addEventListener('input', validarFormulario);
+
+  </script>
+
+</body>
+</html>
